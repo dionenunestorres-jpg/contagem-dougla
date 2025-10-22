@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Douglas não fica até 22/01/2026</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #f1faee;
+      background: linear-gradient(135deg, #1d3557, #457b9d);
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      z-index: 1;
+    }
+
+    #countdown {
+      font-size: 2em;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      z-index: 1;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 2rem;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Douglas não fica até 22/01/2026 😅</h1>
+  <div id="countdown"></div>
+
+  <script>
+    const endDate = new Date('2026-01-22T00:00:00');
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = endDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '⏰ O prazo acabou!';
+        clearInterval(timer);
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+      document.getElementById('countdown').innerHTML = `${days} dias, ${hours} horas e ${minutes} minutos restantes.`;
+    }
+
+    function createEmoji() {
+      const emojiList = ['😂', '🔥', '💼', '🚀', '💣', '😎'];
+      const emoji = document.createElement('div');
+      emoji.classList.add('emoji');
+      emoji.innerText = emojiList[Math.floor(Math.random() * emojiList.length)];
+      emoji.style.left = Math.random() * 100 + 'vw';
+      emoji.style.animationDuration = Math.random() * 5 + 5 + 's';
+      document.body.appendChild(emoji);
+
+      setTimeout(() => emoji.remove(), 10000);
+    }
+
+    setInterval(createEmoji, 500);
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 60000);
+  </script>
+</body>
+</html>
